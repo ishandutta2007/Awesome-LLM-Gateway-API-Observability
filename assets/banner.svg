@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="420" style="background: transparent; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0d14"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </linearGradient>
+
+    <!-- Card Background Gradient -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Accent Gradients -->
+    <linearGradient id="cyanPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <linearGradient id="glowPulse" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <!-- Neon Glow Filters -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.8" stroke-opacity="0.6"/>
+      <circle cx="40" cy="40" r="1.5" fill="#38bdf8" fill-opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <style>
+    /* CSS Keyframe Animations */
+    @keyframes flowLine {
+      0% { stroke-dashoffset: 400; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes floatOrb1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -20px) scale(1.1); }
+    }
+    @keyframes floatOrb2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-25px, 25px) scale(1.15); }
+    }
+    @keyframes pulseRing {
+      0% { r: 6; opacity: 1; }
+      100% { r: 24; opacity: 0; }
+    }
+    @keyframes particleMove {
+      0% { transform: translateX(0); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(380px); opacity: 0; }
+    }
+    @keyframes badgeGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.4)); }
+      50% { filter: drop-shadow(0 0 12px rgba(129, 140, 248, 0.8)); }
+    }
+
+    .animated-orb-1 { animation: floatOrb1 9s ease-in-out infinite; }
+    .animated-orb-2 { animation: floatOrb2 11s ease-in-out infinite; }
+    .flowing-data-path {
+      stroke-dasharray: 8 6;
+      animation: flowLine 14s linear infinite;
+    }
+    .pulse-dot {
+      animation: pulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+    .hero-badge { animation: badgeGlow 4s ease-in-out infinite; }
+  </style>
+
+  <!-- Base Canvas Rect -->
+  <rect width="1200" height="420" rx="16" fill="url(#bgGrad)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Background Tech Grid -->
+  <rect width="1200" height="420" rx="16" fill="url(#grid)"/>
+
+  <!-- Ambient Dynamic Glowing Orbs (Behind content) -->
+  <g class="animated-orb-1" opacity="0.45">
+    <circle cx="200" cy="110" r="140" fill="url(#glowPulse)" filter="url(#glow)"/>
+  </g>
+  <g class="animated-orb-2" opacity="0.35">
+    <circle cx="1020" cy="300" r="160" fill="url(#glowPulse)" filter="url(#glow)"/>
+  </g>
+
+  <!-- Interactive Data Pipeline Flow Visuals (Background dynamic layer) -->
+  <g opacity="0.6">
+    <!-- Connecting flow paths -->
+    <path d="M 120 330 C 350 330, 420 370, 600 370 C 780 370, 850 330, 1080 330" fill="none" stroke="#1e293b" stroke-width="3"/>
+    <path d="M 120 330 C 350 330, 420 370, 600 370 C 780 370, 850 330, 1080 330" fill="none" stroke="url(#cyanPurple)" stroke-width="2" class="flowing-data-path"/>
+
+    <!-- Dynamic Flow Nodes -->
+    <g transform="translate(140, 330)">
+      <circle r="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <circle r="4" fill="#38bdf8"/>
+      <circle r="6" fill="none" stroke="#38bdf8" stroke-width="1.5" class="pulse-dot"/>
+      <text y="28" font-size="11" fill="#94a3b8" text-anchor="middle" font-weight="600">App Clients</text>
+    </g>
+
+    <g transform="translate(430, 355)">
+      <circle r="12" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+      <circle r="4" fill="#818cf8"/>
+      <circle r="6" fill="none" stroke="#818cf8" stroke-width="1.5" class="pulse-dot" style="animation-delay: 0.8s;"/>
+      <text y="28" font-size="11" fill="#94a3b8" text-anchor="middle" font-weight="600">AI Gateway Proxy</text>
+    </g>
+
+    <g transform="translate(770, 355)">
+      <circle r="12" fill="#0f172a" stroke="#c084fc" stroke-width="2"/>
+      <circle r="4" fill="#c084fc"/>
+      <circle r="6" fill="none" stroke="#c084fc" stroke-width="1.5" class="pulse-dot" style="animation-delay: 1.6s;"/>
+      <text y="28" font-size="11" fill="#94a3b8" text-anchor="middle" font-weight="600">OTel Observability</text>
+    </g>
+
+    <g transform="translate(1060, 330)">
+      <circle r="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <circle r="4" fill="#38bdf8"/>
+      <circle r="6" fill="none" stroke="#38bdf8" stroke-width="1.5" class="pulse-dot" style="animation-delay: 2.2s;"/>
+      <text y="28" font-size="11" fill="#94a3b8" text-anchor="middle" font-weight="600">100+ LLM Providers</text>
+    </g>
+  </g>
+
+  <!-- FOREGROUND: Content Card / Hero Header (Guaranteed crystal clear foreground) -->
+  <g transform="translate(0, 0)">
+    <!-- Pill Badge -->
+    <g class="hero-badge" transform="translate(600, 52)">
+      <rect x="-180" y="-16" width="360" height="32" rx="16" fill="#1e293b" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1"/>
+      <circle cx="-155" cy="0" r="4" fill="#10b981"/>
+      <text x="0" y="4" font-size="12" font-weight="700" fill="#e2e8f0" text-anchor="middle" letter-spacing="1.2">CURATED PRODUCTION INFRASTRUCTURE</text>
+    </g>
+
+    <!-- Main Title -->
+    <text x="600" y="132" font-size="44" font-weight="900" fill="url(#cyanPurple)" text-anchor="middle" letter-spacing="-0.8" filter="url(#softGlow)">
+      Awesome LLM Gateway &amp; Observability
+    </text>
+
+    <!-- Subtitle -->
+    <text x="600" y="174" font-size="18" font-weight="500" fill="#f1f5f9" text-anchor="middle" letter-spacing="0.2">
+      Production-Grade AI Gateways • Dynamic LLM Routers • OpenTelemetry Tracing • Semantic Caches
+    </text>
+
+    <text x="600" y="202" font-size="14" font-weight="400" fill="#94a3b8" text-anchor="middle">
+      Enterprise SaaS Platforms alongside Battle-Tested Open-Source Infrastructure
+    </text>
+
+    <!-- Feature Pills (Foreground) -->
+    <g transform="translate(600, 248)">
+      <!-- Pill 1 -->
+      <g transform="translate(-360, 0)">
+        <rect x="-65" y="-14" width="130" height="28" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="1.2"/>
+        <text x="0" y="4" font-size="12" font-weight="600" fill="#93c5fd" text-anchor="middle">⚡ Multi-LLM Proxies</text>
+      </g>
+      <!-- Pill 2 -->
+      <g transform="translate(-180, 0)">
+        <rect x="-68" y="-14" width="136" height="28" rx="14" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.2"/>
+        <text x="0" y="4" font-size="12" font-weight="600" fill="#c4b5fd" text-anchor="middle">🧠 Dynamic Routers</text>
+      </g>
+      <!-- Pill 3 -->
+      <g transform="translate(0, 0)">
+        <rect x="-68" y="-14" width="136" height="28" rx="14" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+        <text x="0" y="4" font-size="12" font-weight="600" fill="#f472b6" text-anchor="middle">📊 OTel Tracing</text>
+      </g>
+      <!-- Pill 4 -->
+      <g transform="translate(180, 0)">
+        <rect x="-68" y="-14" width="136" height="28" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+        <text x="0" y="4" font-size="12" font-weight="600" fill="#6ee7b7" text-anchor="middle">💾 Semantic Caching</text>
+      </g>
+      <!-- Pill 5 -->
+      <g transform="translate(360, 0)">
+        <rect x="-68" y="-14" width="136" height="28" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="0" y="4" font-size="12" font-weight="600" fill="#fcd34d" text-anchor="middle">🛡️ AI Guardrails</text>
+      </g>
+    </g>
+  </g>
+</svg>
